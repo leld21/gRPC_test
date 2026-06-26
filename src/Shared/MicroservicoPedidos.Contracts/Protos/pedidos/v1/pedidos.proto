@@ -1,0 +1,64 @@
+syntax = "proto3";
+
+package pedidos.v1;
+
+option csharp_namespace = "MicroservicoPedidos.Contracts.Pedidos.V1";
+
+service PedidoService {
+  rpc ObterPedido (ObterPedidoRequest) returns (PedidoResponse);
+  rpc CriarPedido (CriarPedidoRequest) returns (PedidoResponse);
+  rpc ListarPedidos (ListarPedidosRequest) returns (stream PedidoResponse);
+  rpc CancelarPedido (CancelarPedidoRequest) returns (PedidoResponse);
+}
+
+message ObterPedidoRequest {
+  string id = 1;
+}
+
+message CriarPedidoRequest {
+  string cliente_id = 1;
+  repeated ItemPedidoRequest itens = 2;
+  EnderecoEntregaRequest endereco = 3;
+}
+
+message ItemPedidoRequest {
+  string produto_id = 1;
+  int32 quantidade = 2;
+}
+
+message EnderecoEntregaRequest {
+  string rua = 1;
+  string cidade = 2;
+  string cep = 3;
+}
+
+message CancelarPedidoRequest {
+  string id = 1;
+}
+
+message ListarPedidosRequest {
+  string cliente_id = 1;
+  int32 page_size = 2;
+}
+
+message PedidoResponse {
+  string id = 1;
+  string cliente_id = 2;
+  string status = 3;
+  repeated ItemPedidoResponse itens = 4;
+  EnderecoEntregaResponse endereco = 5;
+  reserved 6;
+  reserved "campo_antigo";
+}
+
+message ItemPedidoResponse {
+  string produto_id = 1;
+  int32 quantidade = 2;
+  double preco_unitario = 3;
+}
+
+message EnderecoEntregaResponse {
+  string rua = 1;
+  string cidade = 2;
+  string cep = 3;
+}

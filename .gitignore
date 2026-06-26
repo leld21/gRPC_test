@@ -1,0 +1,24 @@
+## Build results
+[Dd]ebug/
+[Rr]elease/
+bin/
+obj/
+TestResults/
+
+## IDE
+.vs/
+.idea/
+*.user
+
+## OS
+Thumbs.db
+.DS_Store
+
+## Coverage
+coverage/
+*.coverage
+*.coveragexml
+
+## Secrets
+appsettings.*.local.json
+.env

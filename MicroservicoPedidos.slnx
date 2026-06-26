@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Catalogo/">
+    <Project Path="src/Catalogo/Catalogo.Api/Catalogo.Api.csproj" />
+  </Folder>
+  <Folder Name="/src/Pedidos/">
+    <Project Path="src/Pedidos/Pedidos.Api/Pedidos.Api.csproj" />
+    <Project Path="src/Pedidos/Pedidos.Application/Pedidos.Application.csproj" />
+    <Project Path="src/Pedidos/Pedidos.Infrastructure/Pedidos.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Shared/">
+    <Project Path="src/Shared/MicroservicoPedidos.Contracts/MicroservicoPedidos.Contracts.csproj" />
+    <Project Path="src/Shared/MicroservicoPedidos.Domain/MicroservicoPedidos.Domain.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Pedidos.Tests/Pedidos.Tests.csproj" />
+  </Folder>
+</Solution>
